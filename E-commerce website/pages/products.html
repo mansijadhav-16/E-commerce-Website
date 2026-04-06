@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Products | {{ conf.BUSINESS_NAME }}</title>
+  <meta name="description" content="Explore premium custom apparel, jerseys, and sportswear by {{ conf.BUSINESS_NAME }}. Manufactured in Thane with highest quality standards." />
+  <meta name="wa-number" content="{{ conf.WHATSAPP_NUMBER }}" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/products.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar">
+    <a href="/" class="nav-logo">
+      <img src="/assets/printora_logo.png" alt="{{ conf.BUSINESS_NAME }} Logo" class="nav-logo-img" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/products" class="active">Products</a></li>
+      <li><a href="/gallery">Gallery</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/customize">Customize</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta-wrap">
+      <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="nav-cta">WHATSAPP US &nbsp;→</a>
+    </div>
+    <div class="nav-hamburger" id="nav-hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="/">Home</a>
+    <a href="/products">Products</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/about">About</a>
+    <a href="/customize">Customize</a>
+    <a href="/contact">Contact</a>
+    <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" style="color: var(--red); font-weight:800;">WHATSAPP US →</a>
+  </div>
+
+  <!-- ── PAGE HEADER ── -->
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="page-header-badge">✦ Premium Custom Apparel</div>
+      <h1>OUR <span class="red">PRODUCTS</span></h1>
+      <p>Explore our premium range of custom apparel, jerseys, and sportswear
+         manufactured right here in Thane with the highest quality standards.</p>
+      <div class="page-header-stats">
+        <div class="header-stat">
+          <strong data-count="500" data-suffix="+">500+</strong>
+          <span>Products Delivered</span>
+        </div>
+        <div class="header-stat">
+          <strong data-count="5" data-suffix=".0★">5.0★</strong>
+          <span>Google Rating</span>
+        </div>
+        <div class="header-stat">
+          <strong data-count="48" data-suffix="hr">48hr</strong>
+          <span>Fast Delivery</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── PRODUCTS SECTION ── -->
+  <section class="products-page-main white-section">
+
+    <!-- Category Filters (from backend) -->
+    <div class="product-filters reveal">
+      {% for cat in categories %}
+      <button class="filter-btn {% if loop.first %}active{% endif %}" data-filter="{{ cat.key }}">
+        <span>{{ cat.label }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <!-- Products Grid (rendered from backend data) -->
+    <div class="products-grid-small reveal" id="productsGrid">
+
+      {% for product in products %}
+      <div class="grid-card" data-cat="{{ product.category }}"
+           data-id="{{ product.id }}"
+           data-name="{{ product.name }}"
+           data-price="{{ product.price }}"
+           data-img="{{ product.image or '' }}"
+           data-placeholder="{{ product.placeholder|default('') }}">
+
+        <!-- Image area -->
+        <div class="grid-card-img">
+          {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+          {% else %}
+            <div class="placeholder-img">{{ product.placeholder }}</div>
+          {% endif %}
+
+          {% if product.badge %}
+            <div class="grid-badge"
+                 style="--badge-bg:{{ product.badge_color | default('#e60000') }}">{{ product.badge }}</div>
+          {% endif %}
+
+          <div class="wish-btn" aria-label="Wishlist">♡</div>
+
+          <!-- Quick View triggers 3D modal -->
+          <div class="quick-view" data-product="{{ product.id }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Quick View
+          </div>
+        </div>
+
+        <!-- Card Info -->
+        <div class="grid-card-info">
+          <h4>{{ product.name }}</h4>
+          <p>{{ product.description }}</p>
+
+          <div class="grid-pricing">
+            <span class="grid-price-current">₹{{ product.price }}</span>
+          </div>
+
+          <a href="/api/buy/{{ product.id }}" class="grid-btn" target="_blank" rel="noopener">
+            <span>BUY NOW</span>
+          </a>
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+  </section>
+
+  <!-- ── QUICK VIEW MODAL ── -->
+  <div class="qv-overlay" id="qvOverlay">
+    <div class="qv-modal">
+      <button class="qv-close" id="qvClose">✕</button>
+
+      <!-- Product Image Stage -->
+      <div class="qv-stage">
+        <div class="qv-img-wrap" id="qvImgWrap">
+          <img id="qvImg" src="" alt="" />
+        </div>
+        <div class="qv-placeholder-text" id="qvPlaceholder"></div>
+        <!-- Glow under image -->
+        <div class="qv-glow"></div>
+      </div>
+
+      <!-- Info -->
+      <div class="qv-info">
+        <h3 id="qvName"></h3>
+        <div class="qv-price" id="qvPrice"></div>
+        <div class="qv-actions">
+          <a id="qvBuyBtn" href="#" class="qv-buy-btn" target="_blank" rel="noopener">
+            BUY NOW
+          </a>
+          <button id="qvAddToCart" class="qv-cart-btn">
+            ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CART ICON (FAB) ── -->
+  <button class="cart-fab" id="cartIconBtn" aria-label="Open Cart">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <span class="cart-count" id="cartCount" style="display:none">0</span>
+  </button>
+
+  <!-- ── CART DRAWER ── -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>YOUR CART</h3>
+      <button class="cart-close-btn" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items-list" id="cartItems">
+      <div class="cart-empty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-drawer-footer" id="cartFooter" style="display:none">
+      <div class="cart-total-row">
+        <span>TOTAL</span>
+        <span class="cart-total-price" id="cartTotal">₹0</span>
+      </div>
+      <button class="cart-checkout-btn" id="cartCheckoutBtn">BUY NOW  →</button>
+    </div>
+  </aside>
+
+  <!-- ── BULK ORDERS BANNER ── -->
+  <section class="bulk-orders-banner reveal">
+    <div class="bulk-text">
+      <h2>Need Bulk Orders?</h2>
+      <p>Get special discounts on orders of 50+ pieces. Perfect for corporate events, team uniforms, and promotional campaigns.</p>
+      <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="btn-bulk-quote">Bulk Order on WhatsApp &nbsp;→</a>
+    </div>
+    <div class="bulk-cards-grid">
+      <div class="bulk-card">
+        <h3>20%</h3>
+        <p>Off 50+ pieces</p>
+      </div>
+      <div class="bulk-card">
+        <h3>30%</h3>
+        <p>Off 100+ pieces</p>
+      </div>
+      <div class="bulk-card">
+        <h3>40%</h3>
+        <p>Off 500+ pieces</p>
+      </div>
+      <div class="bulk-card">
+        <h3>Free</h3>
+        <p>Design Service</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BANNER CTA ── -->
+  <section class="bottom-cta-banner reveal">
+    <h2>Want something completely <span class="black-text">unique?</span></h2>
+    <p>We do fully customized cuts, styles, and patterns.</p>
+    <a href="/customize" class="btn-cta-main">START CUSTOMIZING &nbsp;→</a>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="/" class="footer-logo">PRINTORA<span>.</span></a>
+          <p>Premium custom T-shirt and jersey printing in Thane. Quality prints, fast delivery, and professional service since 2015.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="/products">T-Shirt Printing</a></li>
+            <li><a href="/products">Jersey Printing</a></li>
+            <li><a href="/products">Sportswear</a></li>
+            <li><a href="/products">Bulk Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/#reviews">Reviews</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Reach Us</h5>
+          <div class="footer-contact-item">
+            <span class="icon">📞</span>
+            <a href="tel:{{ conf.PHONE_NUMBER | replace(' ', '') }}">{{ conf.PHONE_NUMBER }}</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">✉️</span>
+            <a href="mailto:{{ conf.EMAIL_ADDRESS }}">{{ conf.EMAIL_ADDRESS }}</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">📍</span>
+            <span>{{ conf.ADDRESS }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 {{ conf.BUSINESS_NAME }}. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="{{ conf.FACEBOOK_URL }}" target="_blank" aria-label="Facebook">f</a>
+          <a href="{{ conf.INSTAGRAM_URL }}" target="_blank" aria-label="Instagram">in</a>
+          <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" aria-label="WhatsApp">w</a>
+          <a href="{{ conf.TWITTER_URL }}" target="_blank" aria-label="Twitter">x</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="/js/animations.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

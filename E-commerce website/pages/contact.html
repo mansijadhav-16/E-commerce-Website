@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | {{ conf.BUSINESS_NAME }}</title>
+  <meta name="description"
+    content="Get in touch with {{ conf.BUSINESS_NAME }}. Premium custom sportswear printing in Thane. Contact us for bulk orders, custom jerseys, and personalized T-shirts." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/contact.css" />
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar">
+    <a href="/" class="nav-logo">
+      <img src="/assets/printora_logo.png" alt="{{ conf.BUSINESS_NAME }} Logo" class="nav-logo-img" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/gallery">Gallery</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/customize">Customize</a></li>
+      <li><a href="/contact" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-cta-wrap">
+      <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="nav-cta">WHATSAPP US &nbsp;→</a>
+    </div>
+    <div class="nav-hamburger" id="nav-hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="/">Home</a><a href="/products">Products</a><a href="/gallery">Gallery</a>
+    <a href="/about">About</a><a href="/customize">Customize</a><a href="/contact" style="color:var(--red)">Contact</a>
+    <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank"
+      style="color:var(--red);font-weight:800;">WHATSAPP US →</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <header class="contact-hero">
+    <div class="contact-hero-grid"></div>
+    <div class="contact-hero-glow"></div>
+    <div class="contact-hero-inner">
+      <div class="contact-badge">✦ Let's Connect</div>
+      <h1>GET IN <span class="red">TOUCH</span></h1>
+      <p>Have a question about a custom order? Need bulk pricing? Or just want to say hi? We'd love to hear from you.
+        Drop us a message or visit our print shop.</p>
+    </div>
+  </header>
+
+  <!-- ── CONTACT SECTION ── -->
+  <main class="contact-main">
+
+    <!-- ── QUICK CONTACT CARDS ── -->
+    <div class="quick-contact-wrap">
+      <div class="qc-card">
+        <div class="qc-icon" style="background:#ffeced; color:#e60000;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+            </path>
+          </svg>
+        </div>
+        <h3>Call Us</h3>
+        <p>Speak directly with our team for immediate assistance.</p>
+        <a href="tel:{{ conf.PHONE_NUMBER|replace(' ','') }}" style="color:#e60000;">{{ conf.PHONE_NUMBER }} →</a>
+      </div>
+
+      <div class="qc-card">
+        <div class="qc-icon" style="background:#e8f8ed; color:#128c7e;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+            </path>
+          </svg>
+        </div>
+        <h3>WhatsApp</h3>
+        <p>Send us a message anytime. We typically reply within minutes.</p>
+        <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" style="color:#128c7e;">Chat on WhatsApp →</a>
+      </div>
+
+      <div class="qc-card">
+        <div class="qc-icon" style="background:#eef2ff; color:#3b82f6;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <h3>Email Us</h3>
+        <p>Send detailed inquiries and we'll respond within 24 hours.</p>
+        <a href="mailto:{{ conf.EMAIL_ADDRESS }}" style="color:#3b82f6;">{{ conf.EMAIL_ADDRESS }} →</a>
+      </div>
+    </div>
+
+    <section class="store-visit-section">
+      <!-- Left side info -->
+      <div class="store-info">
+        <div class="store-label">VISIT OUR STORE</div>
+        <h2>Come See Us in Person</h2>
+        <p class="store-desc">Located in the heart of Mumbai, Maharashtra, our store is easily accessible. Drop by to
+          see our
+          samples, discuss your requirements, and get instant quotes.</p>
+
+        <div class="info-block">
+          <div class="info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="info-text">
+            <h4>Address</h4>
+            <p>{{ conf.ADDRESS }}</p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="info-text">
+            <h4>Business Hours</h4>
+            <ul class="hours-list">
+              <li style="display: flex; gap: 10px;"><span>Monday - Saturday</span><span>9:00 AM - 10:00 PM</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <a href="{{ conf.MAPS_URL }}" target="_blank" class="directions-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          Get Directions
+        </a>
+
+        <!-- Store Socials -->
+        <div class="store-socials">
+          <div class="s-row">
+            <a href="{{ conf.INSTAGRAM_URL }}" class="s-btn ig" target="_blank">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              Instagram
+            </a>
+            <a href="{{ conf.FACEBOOK_URL }}" class="s-btn fb" target="_blank">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H7v-3h3V9.5C10 6.74 11.64 5 14.16 5c1.18 0 2.4.2 2.4.2v2.7h-1.35c-1.33 0-1.74.83-1.74 1.67V12h3l-.48 3h-2.52v6.8C18.56 20.87 22 16.84 22 12c0-5.52-4.48-10-10-10z">
+                </path>
+              </svg>
+              Facebook
+            </a>
+            <a href="{{ conf.TWITTER_URL }}" class="s-btn tw" target="_blank">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                </path>
+              </svg>
+              Twitter
+            </a>
+            <a href="{{ conf.YOUTUBE_URL }}" class="s-btn yt" target="_blank">
+              <svg width="26" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z">
+                </path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#fff"></polygon>
+              </svg>
+              YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side Map -->
+      <div class="store-map-wrapper">
+        <div class="store-map-card">
+          <a href="{{ conf.MAPS_URL }}" target="_blank" class="map-overlay-btn">Open in Maps ↗</a>
+          <iframe src="{{ conf.MAPS_EMBED_URL }}" title="Store Location Map" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── SUCCESS OVERLAY ── -->
+  <div class="contact-success" id="contactSuccess" style="display:none">
+    <div class="success-box">
+      <div class="success-icon">✨</div>
+      <h2>Message Sent!</h2>
+      <p>Thank you for reaching out. We will contact you on WhatsApp shortly.</p>
+      <button class="success-close" id="closeSuccess">Got It</button>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="/" class="footer-logo">PRINTORA<span>.</span></a>
+          <p>Premium custom T-shirt and jersey printing in Thane. Quality prints, fast delivery, and professional
+            service since 2015.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="/products">T-Shirt Printing</a></li>
+            <li><a href="/products">Jersey Printing</a></li>
+            <li><a href="/products">Sportswear</a></li>
+            <li><a href="/products">Bulk Orders</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Reach Us</h5>
+          <div class="footer-contact-item"><span class="icon">📞</span><a
+              href="tel:{{ conf.PHONE_NUMBER|replace(' ','') }}">{{ conf.PHONE_NUMBER }}</a></div>
+          <div class="footer-contact-item"><span class="icon">✉️</span><a href="mailto:{{ conf.EMAIL_ADDRESS }}">{{
+              conf.EMAIL_ADDRESS }}</a></div>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>{{ conf.ADDRESS }}</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 {{ conf.BUSINESS_NAME }}. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="{{ conf.FACEBOOK_URL }}" target="_blank" aria-label="Facebook">f</a>
+          <a href="{{ conf.INSTAGRAM_URL }}" target="_blank" aria-label="Instagram">in</a>
+          <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" aria-label="WhatsApp">w</a>
+          <a href="{{ conf.TWITTER_URL }}" target="_blank" aria-label="Twitter">x</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar?.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Handle Form
+    const form = document.getElementById('contactForm');
+    const errEl = document.getElementById('formError');
+    const successModal = document.getElementById('contactSuccess');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errEl.textContent = '';
+
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const type = document.getElementById('cType').value;
+      const msg = document.getElementById('cMsg').value.trim();
+
+      if (!name || !phone || !msg) {
+        errEl.textContent = 'Please fill out all required fields marked with *.';
+        return;
+      }
+
+      // Simple formatting for WA
+      let waMsg = `📬 *New Inquiry — Printora*\n`;
+      waMsg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+      waMsg += `👤 *Name:* ${name}\n`;
+      waMsg += `📞 *Phone:* ${phone}\n`;
+      waMsg += `📌 *Type:* ${type}\n`;
+      waMsg += `💬 *Message:* ${msg}\n`;
+
+      const destNumber = "{{ conf.WHATSAPP_NUMBER }}";
+      const waUrl = `https://wa.me/${destNumber}?text=${encodeURIComponent(waMsg)}`;
+
+      // Open WA
+      window.open(waUrl, '_blank');
+
+      // Reset and show success
+      form.reset();
+      successModal.style.display = 'flex';
+    });
+
+    document.getElementById('closeSuccess').addEventListener('click', () => {
+      successModal.style.display = 'none';
+    });
+  </script>
+</body>
+
+</html>

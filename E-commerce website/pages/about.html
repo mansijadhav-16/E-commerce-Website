@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | {{ conf.BUSINESS_NAME }}</title>
+  <meta name="description"
+    content="Learn the story behind {{ conf.BUSINESS_NAME }} — Thane's premier custom sportswear printing studio. Crafting high-quality jerseys and T-shirts since 2015." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/about.css" />
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar">
+    <a href="/" class="nav-logo">
+      <img src="/assets/printora_logo.png" alt="{{ conf.BUSINESS_NAME }} Logo" class="nav-logo-img" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/gallery">Gallery</a></li>
+      <li><a href="/about" class="active">About</a></li>
+      <li><a href="/customize">Customize</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta-wrap">
+      <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="nav-cta">WHATSAPP US &nbsp;→</a>
+    </div>
+    <div class="nav-hamburger" id="nav-hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="/">Home</a><a href="/products">Products</a><a href="/gallery">Gallery</a>
+    <a href="/about" style="color:var(--red)">About</a><a href="/customize">Customize</a><a href="/contact">Contact</a>
+    <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" style="color:var(--red);font-weight:800;">WHATSAPP US →</a>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <header class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-inner">
+      <h1>Our <span class="red">Story</span></h1>
+      <p>From a small printing shop to Thane's most trusted custom apparel partner.
+        Discover the journey behind {{ conf.BUSINESS_NAME }}.</p>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       MISSION — Light Background
+  ══════════════════════════════════════ -->
+  <section class="about-section light" id="mission">
+    <div class="about-section-inner">
+      <div class="mission-grid">
+
+        <!-- LEFT: Overlapping Images -->
+        <div class="mission-images">
+          <div class="mission-img-glow"></div>
+          <div class="mission-img-main">
+            <img src="/assets/about-tshirts.png" alt="Custom printed t-shirts" />
+          </div>
+          <div class="mission-img-secondary">
+            <img src="/assets/about-machine.png" alt="DTG printing machine" />
+          </div>
+        </div>
+
+        <!-- RIGHT: Text + Stats -->
+        <div class="mission-text">
+          <div>
+            <span class="section-eyebrow">Our Mission</span>
+            <h2 class="section-h2">Making Custom Apparel<br>Accessible to Everyone</h2>
+          </div>
+          <p>At {{ conf.BUSINESS_NAME }}, we believe that everyone deserves high-quality custom apparel without breaking the bank.
+            Whether you're a sports team looking for professional jerseys, a business needing branded merchandise, or an individual
+            with a creative idea — we're here to make it happen.</p>
+          <p>Our mission is simple: deliver premium quality printing with exceptional service at affordable prices. We combine
+            cutting-edge technology with traditional craftsmanship to create products that our customers are proud to wear.</p>
+
+          <!-- Stats Grid -->
+          <div class="mission-stats">
+            <div class="mission-stat-box">
+              <div class="mission-stat-num">5000+</div>
+              <div class="mission-stat-label">Projects Completed</div>
+            </div>
+            <div class="mission-stat-box">
+              <div class="mission-stat-num">500+</div>
+              <div class="mission-stat-label">Happy Customers</div>
+            </div>
+            <div class="mission-stat-box">
+              <div class="mission-stat-num">9+</div>
+              <div class="mission-stat-label">Years Experience</div>
+            </div>
+            <div class="mission-stat-box">
+              <div class="mission-stat-num">5.0</div>
+              <div class="mission-stat-label">Customer Rating</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       TIMELINE — Gray Background
+  ══════════════════════════════════════ -->
+  <section class="about-section gray" id="journey">
+    <div class="about-section-inner">
+      <div style="text-align:center;">
+        <span class="section-eyebrow">Our Journey</span>
+        <h2 class="section-h2">Milestones That Define Us</h2>
+      </div>
+
+      <div class="timeline-wrap">
+
+        <!-- 2015 -->
+        <div class="tl-item left">
+          <div class="tl-left">
+            <div class="tl-card">
+              <div class="tl-year">2015</div>
+              <h3>The Beginning</h3>
+              <p>{{ conf.BUSINESS_NAME }} started as a small printing shop in Kalwa, Thane with a single screen printing machine and a vision to provide quality custom apparel.</p>
+            </div>
+          </div>
+          <div class="tl-dot"></div>
+          <div class="tl-right"></div>
+        </div>
+
+        <!-- 2017 -->
+        <div class="tl-item right">
+          <div class="tl-left"></div>
+          <div class="tl-dot"></div>
+          <div class="tl-right">
+            <div class="tl-card">
+              <div class="tl-year">2017</div>
+              <h3>Expanding Services</h3>
+              <p>Added DTG (Direct to Garment) printing and sublimation services to meet growing demand for detailed, full-color prints.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2019 -->
+        <div class="tl-item left">
+          <div class="tl-left">
+            <div class="tl-card">
+              <div class="tl-year">2019</div>
+              <h3>Sports Division</h3>
+              <p>Launched dedicated sportswear manufacturing division, partnering with local cricket and football teams across Thane district.</p>
+            </div>
+          </div>
+          <div class="tl-dot"></div>
+          <div class="tl-right"></div>
+        </div>
+
+        <!-- 2022 -->
+        <div class="tl-item right">
+          <div class="tl-left"></div>
+          <div class="tl-dot"></div>
+          <div class="tl-right">
+            <div class="tl-card">
+              <div class="tl-year">2022</div>
+              <h3>Online Customization</h3>
+              <p>Launched our online platform enabling customers to design and order custom kits from anywhere in Maharashtra.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2024 -->
+        <div class="tl-item left">
+          <div class="tl-left">
+            <div class="tl-card">
+              <div class="tl-year">2024</div>
+              <h3>5000+ Projects</h3>
+              <p>Proudly completed over 5000 projects for 500+ happy customers across Maharashtra and beyond.</p>
+            </div>
+          </div>
+          <div class="tl-dot"></div>
+          <div class="tl-right"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CORE VALUES — Light Background
+  ══════════════════════════════════════ -->
+  <section class="about-section light" id="values">
+    <div class="about-section-inner">
+      <div style="text-align:center;">
+        <span class="section-eyebrow">What We Stand For</span>
+        <h2 class="section-h2">Our Core Values</h2>
+      </div>
+
+      <div class="values-grid-2">
+        <!-- Card 1 -->
+        <div class="val-card">
+          <div class="val-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>Quality First</h3>
+          <p>We never compromise on quality. Every product is crafted with premium materials and precision printing.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="val-card">
+          <div class="val-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3>On-Time Delivery</h3>
+          <p>We understand deadlines. Our streamlined process ensures your order is ready when you need it.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="val-card">
+          <div class="val-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <h3>Customer Care</h3>
+          <p>Your satisfaction is our priority. We work closely with every client to ensure the best outcome.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="val-card">
+          <div class="val-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3>Fair Pricing</h3>
+          <p>Premium quality doesn't have to break the bank. We offer the best value with transparent pricing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       TESTIMONIALS — Gray Background
+  ══════════════════════════════════════ -->
+  <section class="about-section gray" id="testimonials">
+    <div class="about-section-inner">
+      <div style="text-align:center;">
+        <span class="section-eyebrow">Testimonials</span>
+        <h2 class="section-h2">What Our Customers Say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">&ldquo;Prices are reasonable, service is professional. Got my team jerseys delivered in 2 days. Highly recommended for sports teams!&rdquo;</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#e63333;">RK</div>
+            <div class="testi-author-info"><h4>Rajesh Kumar</h4><span>Cricket Team Captain</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">&ldquo;Amazing quality! The printing is sharp and has not faded after multiple washes. Perfect for my boutique collection.&rdquo;</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#a855f7;">PS</div>
+            <div class="testi-author-info"><h4>Priya Sharma</h4><span>Boutique Owner</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">&ldquo;They guided me perfectly through the design process. Very patient and professional team. Our cricket jerseys look fantastic!&rdquo;</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#22c55e;">AP</div>
+            <div class="testi-author-info"><h4>Amit Patel</h4><span>Event Organizer</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">&ldquo;Ordered 100 t-shirts for our college fest. Quality exceeded expectations and delivery was on time! Will definitely order again.&rdquo;</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#f59e0b;">SD</div>
+            <div class="testi-author-info"><h4>Sneha Desai</h4><span>College Fest Coordinator</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">&ldquo;Best printing service in Thane! Affordable prices and excellent customer support. My gym merchandise looks premium.&rdquo;</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#3b82f6;">VS</div>
+            <div class="testi-author-info"><h4>Vikram Singh</h4><span>Gym Owner</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">&ldquo;The fabric quality is top-notch and the custom prints are vibrant. Will definitely order again for my fashion brand.&rdquo;</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#ec4899;">MJ</div>
+            <div class="testi-author-info"><h4>Meera Joshi</h4><span>Fashion Designer</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Social Proof Bar -->
+      <div class="testi-proof-bar">
+        <div class="testi-proof-avatars">
+          <div class="testi-avatar" style="background:#e63333;">RK</div>
+          <div class="testi-avatar" style="background:#a855f7;">PS</div>
+          <div class="testi-avatar" style="background:#22c55e;">AP</div>
+          <div class="testi-avatar" style="background:#f59e0b;">SD</div>
+        </div>
+        <div class="testi-proof-rating">
+          <div class="stars-row"><span class="rating-num">5.0</span><span>★★★★★</span></div>
+          <div class="rating-count">5000+ Happy Customers</div>
+        </div>
+        <div class="testi-proof-verified">
+          <div class="check-icon">✓</div>
+          Verified Reviews
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       REVIEW FORM — Light Background
+  ══════════════════════════════════════ -->
+  <section class="about-section light" id="leave-review">
+    <div class="about-section-inner">
+      <div class="review-form-wrap">
+        <div class="review-form-card">
+          <h3 class="review-form-title">Share Your <span class="red">Experience</span></h3>
+          <form class="review-form" id="reviewForm">
+            <div class="review-row">
+              <div class="review-field">
+                <label for="rName">Your Name</label>
+                <input type="text" id="rName" placeholder="e.g. Rahul Sharma" />
+              </div>
+              <div class="review-field">
+                <label for="rRating">Star Rating</label>
+                <select id="rRating">
+                  <option value="★★★★★">★★★★★ — 5 Stars</option>
+                  <option value="★★★★">★★★★ — 4 Stars</option>
+                  <option value="★★★">★★★ — 3 Stars</option>
+                  <option value="★★">★★ — 2 Stars</option>
+                  <option value="★">★ — 1 Star</option>
+                </select>
+              </div>
+            </div>
+            <div class="review-field">
+              <label for="rTitle">Review Title</label>
+              <input type="text" id="rTitle" placeholder="e.g. Amazing quality jerseys!" />
+            </div>
+            <div class="review-field">
+              <label for="rMsg">Your Experience</label>
+              <textarea id="rMsg" rows="4" placeholder="Tell us about your order experience..."></textarea>
+            </div>
+            <div class="review-field">
+              <label for="rPhoto">Upload Photo (Optional)</label>
+              <div class="file-upload-wrapper">
+                <input type="file" id="rPhoto" name="rPhoto" accept="image/*" />
+                <span id="file-name-display">Choose an image from your device...</span>
+                <div class="file-upload-btn">Browse</div>
+              </div>
+            </div>
+            <button type="submit" class="review-submit-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Submit Review
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CTA — Dark
+  ══════════════════════════════════════ -->
+  <section class="about-cta">
+    <div class="about-cta-glow"></div>
+    <div class="about-cta-inner">
+      <h2>Ready to Work With Us?</h2>
+      <p>Join thousands of satisfied customers who trust {{ conf.BUSINESS_NAME }} for their custom apparel needs.</p>
+      <div class="cta-btn-row">
+        <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="btn-quote">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="tel:{{ conf.PHONE_NUMBER|replace(' ','') }}" class="btn-call">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          Call {{ conf.PHONE_NUMBER }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FLOATING WHATSAPP ── -->
+  <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="/" class="footer-logo">PRINTORA<span>.</span></a>
+          <p>Premium custom T-shirt and jersey printing in Thane. Quality prints, fast delivery, and professional
+            service since 2015.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="/products">T-Shirt Printing</a></li>
+            <li><a href="/products">Jersey Printing</a></li>
+            <li><a href="/products">Sportswear</a></li>
+            <li><a href="/products">Bulk Orders</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Reach Us</h5>
+          <div class="footer-contact-item"><span class="icon">📞</span><a
+              href="tel:{{ conf.PHONE_NUMBER|replace(' ','') }}">{{ conf.PHONE_NUMBER }}</a></div>
+          <div class="footer-contact-item"><span class="icon">✉️</span><a href="mailto:{{ conf.EMAIL_ADDRESS }}">{{
+              conf.EMAIL_ADDRESS }}</a></div>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>{{ conf.ADDRESS }}</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 {{ conf.BUSINESS_NAME }}. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="{{ conf.FACEBOOK_URL }}" target="_blank" aria-label="Facebook">f</a>
+          <a href="{{ conf.INSTAGRAM_URL }}" target="_blank" aria-label="Instagram">in</a>
+          <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" aria-label="WhatsApp">w</a>
+          <a href="{{ conf.TWITTER_URL }}" target="_blank" aria-label="Twitter">x</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar?.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile hamburger
+    const hamburger = document.getElementById('nav-hamburger');
+    const mobileNav = document.getElementById('nav-mobile');
+    hamburger?.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+
+    // Scroll-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.tl-item, .val-card, .team-card-2, .mission-stat-box, .testi-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+      observer.observe(el);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[style*="opacity: 0"]').forEach(el => {
+        el.addEventListener('transitionend', () => {}, { once: true });
+      });
+    });
+
+    // Update file name display
+    const rPhoto = document.getElementById('rPhoto');
+    const fileNameDisplay = document.getElementById('file-name-display');
+    rPhoto?.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        fileNameDisplay.textContent = e.target.files[0].name;
+        fileNameDisplay.style.color = '#fff';
+      } else {
+        fileNameDisplay.textContent = 'Choose an image from your device...';
+        fileNameDisplay.style.color = '#555';
+      }
+    });
+
+    // Review form — send via WhatsApp
+    const reviewForm = document.getElementById('reviewForm');
+    reviewForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name    = document.getElementById('rName').value.trim();
+      const rating  = document.getElementById('rRating').value;
+      const title   = document.getElementById('rTitle').value.trim();
+      const msg     = document.getElementById('rMsg').value.trim();
+      const file    = rPhoto.files[0];
+
+      if (!name || !msg) {
+        alert('Please fill in your name and experience.');
+        return;
+      }
+
+      // ---- Send to Backend API ----
+      try {
+        const formData = new FormData(reviewForm);
+        // Explicitly set values in case they aren't bound properly
+        formData.set('name', name);
+        formData.set('rating', rating);
+        formData.set('title', title);
+        formData.set('msg', msg);
+        if (file) {
+          formData.set('photo', file);
+        }
+
+        await fetch('/api/review', {
+          method: 'POST',
+          body: formData
+        });
+      } catch (err) {
+        console.error('Failed to save review to backend:', err);
+      }
+      // -----------------------------
+
+      let waMsg = `⭐ *Customer Review — Printora*\n`;
+      waMsg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+      waMsg += `👤 *Name:* ${name}\n`;
+      waMsg += `${rating} *Rating*\n`;
+      if (title) waMsg += `📌 *Title:* ${title}\n`;
+      waMsg += `💬 *Review:* ${msg}\n`;
+      if (file)  waMsg += `📎 *Photo:* Attached ${file.name}\n`;
+      
+      const waUrl = `https://wa.me/{{ conf.WHATSAPP_NUMBER }}?text=${encodeURIComponent(waMsg)}`;
+      window.open(waUrl, '_blank');
+      
+      reviewForm.reset();
+      fileNameDisplay.textContent = 'Choose an image from your device...';
+      fileNameDisplay.style.color = '#555';
+    });
+
+    // Polyfill for IntersectionObserver visible class
+    const style = document.createElement('style');
+    style.textContent = '.visible { opacity: 1 !important; transform: translateY(0) !important; }';
+    document.head.appendChild(style);
+  </script>
+</body>
+
+</html>

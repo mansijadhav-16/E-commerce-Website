@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customize Your Order | {{ conf.BUSINESS_NAME }}</title>
+  <meta name="description"
+    content="Design your own custom jersey, t-shirt or sportswear with {{ conf.BUSINESS_NAME }}. Choose product, color, quantity and upload your design." />
+  <meta name="wa-number" content="{{ conf.WHATSAPP_NUMBER }}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/customize.css" />
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar">
+    <a href="/" class="nav-logo">
+      <img src="/assets/printora_logo.png" alt="{{ conf.BUSINESS_NAME }} Logo" class="nav-logo-img" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/gallery">Gallery</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/customize" class="active">Customize</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta-wrap">
+      <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="nav-cta">WHATSAPP US &nbsp;→</a>
+    </div>
+    <div class="nav-hamburger" id="nav-hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="/">Home</a><a href="/products">Products</a><a href="/gallery">Gallery</a>
+    <a href="/about">About</a><a href="/customize">Customize</a><a href="/contact">Contact</a>
+    <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank"
+      style="color:var(--red);font-weight:800;">WHATSAPP US →</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <header class="cust-hero">
+    <div class="cust-hero-grid"></div>
+    <div class="cust-hero-orb"></div>
+    <div class="cust-hero-inner">
+      <div class="cust-hero-badge">✦ Build Your Own</div>
+      <h1>CUSTOMIZE <span class="red">YOUR ORDER</span></h1>
+      <p>Pick your product, choose your colors, set quantity, and upload your design.<br>We'll handle everything from
+        print to delivery.</p>
+      <div class="cust-steps-row">
+        <div class="cust-step"><span>01</span>Product</div>
+        <div class="cust-step-arrow">→</div>
+        <div class="cust-step"><span>02</span>Color</div>
+        <div class="cust-step-arrow">→</div>
+        <div class="cust-step"><span>03</span>Quantity</div>
+        <div class="cust-step-arrow">→</div>
+        <div class="cust-step"><span>04</span>Design</div>
+        <div class="cust-step-arrow">→</div>
+        <div class="cust-step"><span>05</span>Order</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CUSTOMIZER ── -->
+  <main class="cust-main">
+    <div class="cust-main-inner">
+
+      <!-- Progress bar -->
+      <div class="cust-progress-wrap">
+        <div class="cust-progress-track">
+          <div class="cust-progress-fill" id="custProgress"></div>
+        </div>
+        <span class="cust-progress-label" id="custProgressLabel">Step 1 of 5</span>
+      </div>
+
+      <div class="cust-form-card">
+        <form class="cust-form" id="custForm" novalidate>
+
+          <!-- ══ STEP 1: PRODUCT ══ -->
+          <div class="cust-step-panel active" data-step="1">
+            <div class="step-header">
+              <div class="step-num">01</div>
+              <div>
+                <h2>Choose Your <span class="red">Product</span></h2>
+                <p>Select the garment type you want to customize</p>
+              </div>
+            </div>
+
+            <div class="product-select-grid" id="productSelectGrid">
+              <label class="prod-card" data-product="Cotton T-Shirt">
+                <input type="radio" name="product" value="Cotton T-Shirt" required />
+                <div class="prod-card-icon">👕</div>
+                <div class="prod-card-name">Cotton T-Shirt</div>
+                <div class="prod-card-sub">From ₹199/pc</div>
+                <div class="prod-check">✓</div>
+              </label>
+              <label class="prod-card" data-product="Sports Jersey">
+                <input type="radio" name="product" value="Sports Jersey" />
+                <div class="prod-card-icon">🏅</div>
+                <div class="prod-card-name">Sports Jersey</div>
+                <div class="prod-card-sub">From ₹499/pc</div>
+                <div class="prod-check">✓</div>
+              </label>
+              <label class="prod-card" data-product="Polo T-Shirt">
+                <input type="radio" name="product" value="Polo T-Shirt" />
+                <div class="prod-card-icon">👔</div>
+                <div class="prod-card-name">Polo T-Shirt</div>
+                <div class="prod-card-sub">From ₹349/pc</div>
+                <div class="prod-check">✓</div>
+              </label>
+              <label class="prod-card" data-product="Athletic Shorts">
+                <input type="radio" name="product" value="Athletic Shorts" />
+                <div class="prod-card-icon">🩳</div>
+                <div class="prod-card-name">Athletic Shorts</div>
+                <div class="prod-card-sub">From ₹249/pc</div>
+                <div class="prod-check">✓</div>
+              </label>
+              <label class="prod-card" data-product="Gym Sando">
+                <input type="radio" name="product" value="Gym Sando" />
+                <div class="prod-card-icon">🏋️</div>
+                <div class="prod-card-name">Gym Sando</div>
+                <div class="prod-card-sub">From ₹149/pc</div>
+                <div class="prod-check">✓</div>
+              </label>
+              <label class="prod-card" data-product="Zipper Hoodie">
+                <input type="radio" name="product" value="Zipper Hoodie" />
+                <div class="prod-card-icon">🧥</div>
+                <div class="prod-card-name">Zipper Hoodie</div>
+                <div class="prod-card-sub">From ₹899/pc</div>
+                <div class="prod-check">✓</div>
+              </label>
+            </div>
+            <p class="step-error" id="err-product"></p>
+          </div>
+
+          <!-- ══ STEP 2: COLOR ══ -->
+          <div class="cust-step-panel" data-step="2">
+            <div class="step-header">
+              <div class="step-num">02</div>
+              <div>
+                <h2>Pick Your <span class="red">Color</span></h2>
+                <p>Choose a base color for your garment</p>
+              </div>
+            </div>
+
+            <div class="color-grid">
+              <label class="color-swatch" style="--clr:#ffffff" data-name="White">
+                <input type="radio" name="color" value="White" required />
+                <div class="swatch-circle"></div>
+                <span>White</span>
+                <div class="swatch-check">✓</div>
+              </label>
+              <label class="color-swatch" style="--clr:#111111" data-name="Black">
+                <input type="radio" name="color" value="Black" />
+                <div class="swatch-circle"></div>
+                <span>Black</span>
+                <div class="swatch-check">✓</div>
+              </label>
+              <label class="color-swatch" style="--clr:#e60000" data-name="Red">
+                <input type="radio" name="color" value="Red" />
+                <div class="swatch-circle"></div>
+                <span>Red</span>
+                <div class="swatch-check">✓</div>
+              </label>
+              <label class="color-swatch" style="--clr:#1e3a8a" data-name="Navy Blue">
+                <input type="radio" name="color" value="Navy Blue" />
+                <div class="swatch-circle"></div>
+                <span>Navy Blue</span>
+                <div class="swatch-check">✓</div>
+              </label>
+              <label class="color-swatch" style="--clr:#15803d" data-name="Green">
+                <input type="radio" name="color" value="Green" />
+                <div class="swatch-circle"></div>
+                <span>Green</span>
+                <div class="swatch-check">✓</div>
+              </label>
+              <label class="color-swatch" style="--clr:#f59e0b" data-name="Yellow">
+                <input type="radio" name="color" value="Yellow" />
+                <div class="swatch-circle"></div>
+                <span>Yellow</span>
+                <div class="swatch-check">✓</div>
+              </label>
+              <label class="color-swatch" style="--clr:#7c3aed" data-name="Purple">
+                <input type="radio" name="color" value="Purple" />
+                <div class="swatch-circle"></div>
+                <span>Purple</span>
+                <div class="swatch-check">✓</div>
+              </label>
+              <label class="color-swatch" style="--clr:#ea580c" data-name="Orange">
+                <input type="radio" name="color" value="Orange" />
+                <div class="swatch-circle"></div>
+                <span>Orange</span>
+                <div class="swatch-check">✓</div>
+              </label>
+              <label class="color-swatch" style="--clr:#64748b" data-name="Grey">
+                <input type="radio" name="color" value="Grey" />
+                <div class="swatch-circle"></div>
+                <span>Grey</span>
+                <div class="swatch-check">✓</div>
+              </label>
+              <label class="color-swatch custom-color-label" data-name="Custom">
+                <input type="radio" name="color" value="Custom" />
+                <div class="swatch-circle swatch-custom">🎨</div>
+                <span>Custom</span>
+                <div class="swatch-check">✓</div>
+              </label>
+            </div>
+            <p class="step-error" id="err-color"></p>
+          </div>
+
+          <!-- ══ STEP 3: QUANTITY ══ -->
+          <div class="cust-step-panel" data-step="3">
+            <div class="step-header">
+              <div class="step-num">03</div>
+              <div>
+                <h2>Set <span class="red">Quantity</span></h2>
+                <p>How many pieces do you need?</p>
+              </div>
+            </div>
+
+            <div class="qty-section">
+              <div class="qty-counter-wrap">
+                <button type="button" class="qty-big-btn" id="qtyMinus">−</button>
+                <div class="qty-display">
+                  <span id="qtyValue">10</span>
+                  <label>pieces</label>
+                </div>
+                <button type="button" class="qty-big-btn" id="qtyPlus">+</button>
+              </div>
+              <input type="hidden" name="quantity" id="quantityInput" value="10" />
+
+              <div class="qty-presets">
+                <span class="qty-label">Quick select:</span>
+                <button type="button" class="qty-preset" data-qty="10">10</button>
+                <button type="button" class="qty-preset" data-qty="25">25</button>
+                <button type="button" class="qty-preset" data-qty="50">50 <span
+                    class="preset-badge">-20%</span></button>
+                <button type="button" class="qty-preset" data-qty="100">100 <span
+                    class="preset-badge">-30%</span></button>
+                <button type="button" class="qty-preset" data-qty="500">500+ <span
+                    class="preset-badge">-40%</span></button>
+              </div>
+
+              <div class="bulk-notice" id="bulkNotice" style="display:none">
+                <div class="bulk-notice-icon">🎉</div>
+                <div>
+                  <strong>Bulk discount applied!</strong>
+                  <p id="bulkNoticeText">You qualify for a special bulk discount on this order.</p>
+                </div>
+              </div>
+            </div>
+            <p class="step-error" id="err-qty"></p>
+          </div>
+
+          <!-- ══ STEP 4: DESIGN STUDIO ══ -->
+          <div class="cust-step-panel" data-step="4">
+            <div class="step-header">
+              <div class="step-num">04</div>
+              <div>
+                <h2>Design &amp; <span class="red">Live Preview</span></h2>
+                <p>Upload your design and see it live on your selected product</p>
+              </div>
+            </div>
+
+            <div class="studio-layout">
+
+              <!-- ── LEFT: Live Mockup ── -->
+              <div class="studio-viewer">
+                <div class="mockup-tabs">
+                  <button type="button" class="mockup-tab active" data-side="front">🔵 Front View</button>
+                  <button type="button" class="mockup-tab" data-side="back">🔴 Back View</button>
+                </div>
+                <div class="mockup-frame" id="mockupFrame">
+                  <!-- SVG injected by JS -->
+                  <div class="mockup-svg-wrap" id="mockupSvgWrap"></div>
+                  <!-- Draggable + resizable design overlay -->
+                  <div class="design-overlay-wrap" id="designOverlayWrap" style="display:none;"
+                    title="Drag to move · Corners to resize">
+                    <img id="designOverlayImg" src="" alt="Design" draggable="false" />
+                    <div class="resize-handle resize-tl"></div>
+                    <div class="resize-handle resize-tr"></div>
+                    <div class="resize-handle resize-bl"></div>
+                    <div class="resize-handle resize-br"></div>
+                    <div class="overlay-move-icon">✥</div>
+                  </div>
+                </div>
+                <p class="mockup-hint">↑ Your uploaded design will appear here on the product</p>
+              </div>
+
+              <!-- ── RIGHT: Controls ── -->
+              <div class="studio-controls">
+
+                <!-- Upload Front -->
+                <div class="upload-area" id="dropFront">
+                  <input type="file" id="fileFront" name="design_front" accept="image/*" class="upload-input" />
+                  <div class="upload-ui" id="uiFront">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <span>Upload <strong>Front</strong> Design</span>
+                    <small>PNG, JPG · Max 20MB</small>
+                  </div>
+                  <div class="upload-preview-mini" id="prevFront" style="display:none;">
+                    <img src="" id="imgFrontMin" alt="Front design" />
+                    <button type="button" class="remove-btn">✕</button>
+                  </div>
+                </div>
+
+                <!-- Upload Back -->
+                <div class="upload-area" id="dropBack">
+                  <input type="file" id="fileBack" name="design_back" accept="image/*" class="upload-input" />
+                  <div class="upload-ui" id="uiBack">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <span>Upload <strong>Back</strong> Design</span>
+                    <small>PNG, JPG · Max 20MB</small>
+                  </div>
+                  <div class="upload-preview-mini" id="prevBack" style="display:none;">
+                    <img src="" id="imgBackMin" alt="Back design" />
+                    <button type="button" class="remove-btn">✕</button>
+                  </div>
+                </div>
+
+                <!-- Sample Designs -->
+                <div class="sample-designs-section">
+                  <p class="sample-title">✨ Or pick a sample design:</p>
+                  <div class="sample-designs-grid" id="sampleDesignsGrid">
+                    <!-- Hardcoded Sample Images -->
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample1.jpg" title="Sample 1">
+                      <img src="/assets/sample1.jpg" alt="Sample 1" onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 1</span>
+                    </button>
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample2.jpg" title="Sample 2">
+                      <img src="/assets/sample2.jpg" alt="Sample 2" onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 2</span>
+                    </button>
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample3.jpg" title="Sample 3">
+                      <img src="/assets/sample3.jpg" alt="Sample 3" onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 3</span>
+                    </button>
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample4.jpg" title="Sample 4">
+                      <img src="/assets/sample4.jpg" alt="Sample 4" onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 4</span>
+                    </button>
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample5.jpg" title="Sample 5">
+                      <img src="/assets/sample5.jpg" alt="Sample 5" onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 5</span>
+                    </button>
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample6.jpg" title="Sample 6">
+                      <img src="/assets/sample6.jpg" alt="Sample 6" onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 6</span>
+                    </button>
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample7.jpg" title="Sample 7">
+                      <img src="/assets/sample7.jpg" alt="Sample 7" onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 7</span>
+                    </button>
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample8.jpg" title="Sample 8">
+                      <img src="/assets/sample8.jpg" alt="Sample 8" onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 8</span>
+                    </button>
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample9.jpg" title="Sample 9">
+                      <img src="/assets/sample9.jpg" alt="Sample 9" onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 9</span>
+                    </button>
+                    <button type="button" class="sample-design-btn" data-src="/assets/sample10.jpg" title="Sample 10">
+                      <img src="/assets/sample10.jpg" alt="Sample 10"
+                        onerror="this.parentElement.style.display='none'" />
+                      <span>Sample 10</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Description -->
+                <div class="design-divider"><span>OR describe your design</span></div>
+                <div class="design-desc-wrap">
+                  <textarea name="description" id="designDesc"
+                    placeholder="e.g. 'Team name on front, player number on back, red &amp; black theme...'"
+                    rows="3"></textarea>
+                  <span class="desc-count" id="descCount">0 / 500</span>
+                </div>
+
+                <!-- Print Type -->
+                <div class="print-type-wrap" style="margin-top:18px;">
+                  <h4>Print Type</h4>
+                  <div class="print-options">
+                    <label class="print-opt"><input type="radio" name="print_type" value="Sublimation"
+                        checked /><span>Sublimation</span><small>Full-body color</small></label>
+                    <label class="print-opt"><input type="radio" name="print_type" value="Screen Print" /><span>Screen
+                        Print</span><small>Bold graphics</small></label>
+                    <label class="print-opt"><input type="radio" name="print_type"
+                        value="Embroidery" /><span>Embroidery</span><small>Premium textured</small></label>
+                    <label class="print-opt"><input type="radio" name="print_type" value="DTF Print" /><span>DTF
+                        Print</span><small>High detail</small></label>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ STEP 5: YOUR DETAILS ══ -->
+          <div class="cust-step-panel" data-step="5">
+            <div class="step-header">
+              <div class="step-num">05</div>
+              <div>
+                <h2>Your <span class="red">Details</span></h2>
+                <p>We'll contact you with pricing and a delivery timeline</p>
+              </div>
+            </div>
+
+            <!-- Order summary -->
+            <div class="order-summary-card" id="orderSummary">
+              <h4>📋 Order Summary</h4>
+              <div class="summary-rows" id="summaryRows"></div>
+            </div>
+
+            <div class="details-form-grid">
+              <div class="form-field">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" name="name" placeholder="Your full name" required />
+              </div>
+              <div class="form-field">
+                <label for="custPhone">WhatsApp / Phone *</label>
+                <input type="tel" id="custPhone" name="phone" placeholder="+91 XXXXX XXXXX" required />
+              </div>
+              <div class="form-field">
+                <label for="custEmail">Email (optional)</label>
+                <input type="email" id="custEmail" name="email" placeholder="your@email.com" />
+              </div>
+              <div class="form-field">
+                <label for="custCity">City</label>
+                <input type="text" id="custCity" name="city" placeholder="Your city" />
+              </div>
+              <div class="form-field full-width">
+                <label for="custNotes">Special Instructions</label>
+                <textarea id="custNotes" name="notes"
+                  placeholder="Size breakdown (S-5, M-10, L-8...), delivery date, any specific requirements..."
+                  rows="3"></textarea>
+              </div>
+            </div>
+            <p class="step-error" id="err-details"></p>
+          </div>
+
+          <!-- ── NAVIGATION BUTTONS ── -->
+          <div class="cust-nav-row">
+            <button type="button" class="cust-btn-back" id="btnBack" style="display:none">
+              ← Back
+            </button>
+            <button type="button" class="cust-btn-next" id="btnNext">
+              Next Step →
+            </button>
+            <button type="button" class="cust-btn-submit" id="btnSubmit" style="display:none">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path
+                  d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
+              </svg>
+              SEND ORDER ON WHATSAPP
+            </button>
+          </div>
+        </form>
+      </div><!-- /cust-form-card -->
+    </div><!-- /cust-main-inner -->
+  </main>
+
+  <!-- ══ SUCCESS SCREEN ══ -->
+  <div class="cust-success" id="custSuccess" style="display:none">
+    <div class="success-inner">
+      <div class="success-icon">🎉</div>
+      <h2>ORDER SENT!</h2>
+      <p>Your customization request has been sent to us on WhatsApp.<br>We'll reply within <strong>30 minutes</strong>
+        with pricing and delivery details.</p>
+      <div class="success-actions">
+        <a href="/products" class="success-btn-outline">Browse Products</a>
+        <a href="/customize" class="success-btn-red" onclick="location.reload();return false;">New Order</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TRUST STRIP ── -->
+  <section class="trust-strip">
+    <div class="trust-item"><span>✅</span> Free Design Help</div>
+    <div class="trust-item"><span>🚀</span> 48hr Fast Delivery</div>
+    <div class="trust-item"><span>📦</span> Min. 10 Pieces</div>
+    <div class="trust-item"><span>💬</span> WhatsApp Support</div>
+    <div class="trust-item"><span>⭐</span> 5.0 Google Rating</div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="/" class="footer-logo">PRINTORA<span>.</span></a>
+          <p>Premium custom T-shirt and jersey printing in Thane. Quality prints, fast delivery, and professional
+            service since 2015.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="/products">T-Shirt Printing</a></li>
+            <li><a href="/products">Jersey Printing</a></li>
+            <li><a href="/products">Sportswear</a></li>
+            <li><a href="/products">Bulk Orders</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Reach Us</h5>
+          <div class="footer-contact-item"><span class="icon">📞</span><a
+              href="tel:{{ conf.PHONE_NUMBER|replace(' ','') }}">{{ conf.PHONE_NUMBER }}</a></div>
+          <div class="footer-contact-item"><span class="icon">✉️</span><a href="mailto:{{ conf.EMAIL_ADDRESS }}">{{
+              conf.EMAIL_ADDRESS }}</a></div>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>{{ conf.ADDRESS }}</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 {{ conf.BUSINESS_NAME }}. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="{{ conf.FACEBOOK_URL }}" target="_blank" aria-label="Facebook">f</a>
+          <a href="{{ conf.INSTAGRAM_URL }}" target="_blank" aria-label="Instagram">in</a>
+          <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" aria-label="WhatsApp">w</a>
+          <a href="{{ conf.TWITTER_URL }}" target="_blank" aria-label="Twitter">x</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/customize.js?v=5"></script>
+</body>
+
+</html>

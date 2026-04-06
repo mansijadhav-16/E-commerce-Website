@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_info.title }}</title>
+  <meta name="description" content="{{ page_info.description }}" />
+  <meta name="keywords"
+    content="t-shirt printing thane, jersey printing near me, custom sportswear india, bulk t-shirt printing kalwa" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/loader.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/homepage.css" />
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "{{ conf.BUSINESS_NAME }}",
+    "telephone": "{{ conf.PHONE_NUMBER }}",
+    "url": "https://www.printora.in/",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ conf.ADDRESS }}",
+      "addressLocality": "Mumbai",
+      "addressRegion": "Maharashtra",
+      "postalCode": "400605",
+      "addressCountry": "IN"
+    },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "120" }
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- ════ LOADER ════ -->
+  <div id="sd-loader" role="status" aria-label="Loading">
+    <div id="loader-word-row" class="loader-word-row" data-name="{{ conf.BUSINESS_NAME }}"></div>
+    <div class="loader-line-wrap">
+      <div id="loader-line" class="loader-line"></div>
+    </div>
+    <p id="loader-tagline" class="loader-tagline">Mumbai &nbsp;·&nbsp; Navi Mumbai &nbsp;·&nbsp; Maharashtra</p>
+  </div>
+
+  <!-- ════ SITE MAIN ════ -->
+  <div id="site-main">
+
+    <!-- ── NAVBAR ── -->
+    <nav class="navbar" id="navbar">
+      <a href="/" class="nav-logo">
+        <img src="/assets/printora_logo.png" alt="{{ conf.BUSINESS_NAME }} Logo" class="nav-logo-img" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/products">Products</a></li>
+        <li><a href="/gallery">Gallery</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/customize">Customize</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-cta-wrap">
+        <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="nav-cta">WHATSAPP US &nbsp;→</a>
+      </div>
+
+      <div class="nav-hamburger" id="nav-hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="nav-mobile" id="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/about">About</a>
+      <a href="/customize">Customize</a>
+      <a href="/contact">Contact</a>
+      <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank"
+        style="color: var(--red); font-weight:800;">WHATSAPP US →</a>
+    </div>
+
+    <!-- ════ HERO ════ -->
+    <section id="hero">
+      <div class="hero-inner">
+
+        <!-- Left -->
+        <div class="hero-left">
+          <div class="hero-badge">
+            <span class="star">★</span>
+            5.0 RATED &nbsp;•&nbsp; THANE'S #1 PRINTING
+          </div>
+
+          <h1 class="hero-heading">
+            CUSTOM<br>T-SHIRT &amp;<br>
+            <span class="red-line">JERSEY PRINTING</span>
+          </h1>
+
+          <div class="hero-tagline">
+            <span class="tag-red">Premium Quality</span>
+            <span class="dot">•</span>
+            <span>Fast Delivery</span>
+            <span class="dot">•</span>
+            <span>Affordable Prices</span>
+          </div>
+
+          <p class="hero-desc">
+            Professional custom apparel printing in Thane. From sports jerseys to
+            bulk corporate orders, we bring your designs to life with unmatched
+            quality and service.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="tel:{{ conf.PHONE_NUMBER | replace(' ', '') }}" class="btn-call">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012.03 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+              </svg>
+              CALL NOW &nbsp; {{ conf.PHONE_NUMBER }}
+            </a>
+            <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="btn-quote">
+              WHATSAPP US &nbsp; →
+            </a>
+          </div>
+
+          <div class="hero-scroll">
+            <span class="hero-scroll-label">Scroll to explore</span>
+            <div class="scroll-mouse">
+              <div class="scroll-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right — Floating Product Cards -->
+        <div class="hero-right" id="heroRight">
+          <div class="hero-spotlight" id="heroSpotlight"></div>
+          <div class="hero-particles" id="heroParticles"></div>
+          <div class="hero-cards">
+            <!-- Card 1 -->
+            <div class="hero-card">
+              <img src="assets/sportswear_1774996810279.png" alt="Custom T-Shirt" />
+              <div class="hero-card-label">Sports Kit</div>
+            </div>
+            <!-- Card 2 — center/main -->
+            <div class="hero-card">
+              <img src="assets/hero_tshirt.png" alt="Custom T-Shirt" />
+              <div class="hero-card-label">Custom T-Shirts</div>
+            </div>
+            <!-- Card 3 -->
+            <div class="hero-card">
+              <img src="assets/hero_jersey.png" alt="Jersey Print" />
+              <div class="hero-card-label">Jersey Printing</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════ STATS ════ -->
+    <section id="stats">
+      <div class="stats-inner">
+        <div class="stat-card" data-delay="0s">
+          <div class="stat-icon">😊</div>
+          <div class="stat-number" data-target="5000" data-suffix="+">0+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-card" data-delay="0.1s">
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-number" data-target="48" data-suffix="HR">0HR</div>
+          <div class="stat-label">Fast Delivery</div>
+        </div>
+        <div class="stat-card" data-delay="0.2s">
+          <div class="stat-icon">✅</div>
+          <div class="stat-number" data-target="100" data-suffix="%">0%</div>
+          <div class="stat-label">Quality Guaranteed</div>
+        </div>
+        <div class="stat-card" data-delay="0.3s">
+          <div class="stat-icon">🎧</div>
+          <div class="stat-number" data-target="24" data-suffix="/7">0/7</div>
+          <div class="stat-label">Support Available</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ SERVICES ════ -->
+    <section id="services">
+      <p class="section-eyebrow reveal">WHAT WE OFFER</p>
+      <h2 class="section-title reveal">
+        Premium Printing<br><span class="red">For Every Need</span>
+      </h2>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card" data-delay="0s">
+          <div class="service-img-wrap">
+            <img src="assets/hero_tshirt.png" alt="Custom T-Shirts" />
+            <div class="service-icon-badge">👕</div>
+          </div>
+          <div class="service-body">
+            <h3>Custom T-Shirts</h3>
+            <p>Personalized designs on premium fabric. Perfect for events, gifts, or personal style. Vibrant prints that
+              last.</p>
+            <a href="/products" class="service-link">Learn More &nbsp;→</a>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card" data-delay="0.15s">
+          <div class="service-img-wrap">
+            <img src="assets/hero_jersey.png" alt="Sports Jerseys" />
+            <div class="service-icon-badge">⚡</div>
+          </div>
+          <div class="service-body">
+            <h3>Sports Jerseys</h3>
+            <p>Professional team jerseys with numbers, names, and logos. Durable, comfortable, and game-ready quality.
+            </p>
+            <a href="/products" class="service-link">Learn More &nbsp;→</a>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card" data-delay="0.3s">
+          <div class="service-img-wrap">
+            <img src="assets/sportswear_1774996810279.png" alt="Bulk Manufacturing" />
+            <div class="service-icon-badge">📦</div>
+          </div>
+          <div class="service-body">
+            <h3>Bulk Manufacturing</h3>
+            <p>Corporate uniforms, event merchandise, and wholesale orders at competitive prices with consistent
+              quality.</p>
+            <a href="/products" class="service-link">Learn More &nbsp;→</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-cta reveal">
+        <a href="/products" class="btn-dark">View All Services &nbsp;→</a>
+      </div>
+    </section>
+
+    <!-- ════ RECENT PROJECTS ════ -->
+    <section id="projects">
+      <p class="section-eyebrow reveal">OUR WORK</p>
+      <h2 class="section-title reveal">Recent Projects</h2>
+      <p class="projects-subtitle reveal">
+        Browse <a href="/gallery">our portfolio</a> of custom designs and quality prints.
+        From sports teams to corporate events, we have delivered excellence.
+      </p>
+      <div class="projects-grid">
+        <div class="project-card" data-delay="0s">
+          <img src="assets/tshirt_printing_1774996775993.png" alt="Corporate Team" />
+          <div class="project-overlay">
+            <h4>Corporate Uniforms</h4>
+            <p>50-piece bulk order</p>
+          </div>
+        </div>
+        <div class="project-card" data-delay="0.15s">
+          <img src="assets/project_cricket.png" alt="Cricket Team" />
+          <div class="project-overlay">
+            <h4>Cricket Team Jerseys</h4>
+            <p>Full sublimation kit</p>
+          </div>
+        </div>
+        <div class="project-card" data-delay="0.3s">
+          <img src="assets/hero_jersey_1774996701720.png" alt="Event Merchandise" />
+          <div class="project-overlay">
+            <h4>Premium Sportswear</h4>
+            <p>Custom design &amp; manufacturing</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ REVIEWS ════ -->
+    <section id="reviews">
+      <div class="reviews-header reveal">
+        <div class="reviews-badge">Customer Reviews</div>
+        <h2>What Our Customers<br><span class="red">Say About Us</span></h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card" data-delay="0s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Prices are reasonable, service is professional. Got my team jerseys delivered in 2
+            days. Highly recommended for sports teams!"</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#e63946;">RK</div>
+            <div class="review-info">
+              <h4>Rajesh Kumar</h4>
+              <p>@rajesh_sports</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-delay="0.12s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Amazing quality! The printing is sharp and has not faded after multiple washes.
+            Perfect for my boutique collection."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#e91e8c;">PS</div>
+            <div class="review-info">
+              <h4>Priya Sharma</h4>
+              <p>@priya_designs</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-delay="0.24s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"They guided me perfectly through the design process. Very patient and professional
+            team. Our cricket jerseys look fantastic!"</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#2da44e;">AP</div>
+            <div class="review-info">
+              <h4>Amit Patel</h4>
+              <p>@amit_cricket</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-delay="0.06s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Ordered 100 t-shirts for our college fest. Quality exceeded expectations and delivery
+            was on time! Will definitely order again."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#ff9800;">SD</div>
+            <div class="review-info">
+              <h4>Sneha Desai</h4>
+              <p>@sneha_events</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-delay="0.18s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Best printing service in Thane! Affordable prices and excellent customer support. My
+            gym merchandise looks premium."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#6c5ce7;">VS</div>
+            <div class="review-info">
+              <h4>Vikram Singh</h4>
+              <p>@vikram_gym</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-delay="0.3s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The fabric quality is top-notch and the custom prints are vibrant. Will definitely
+            order again for my fashion brand."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#fd7f04;">MJ</div>
+            <div class="review-info">
+              <h4>Meera Joshi</h4>
+              <p>@meera_fashion</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proof bar -->
+      <div class="reviews-proof reveal">
+        <div class="proof-avatars">
+          <div class="review-avatar" style="background:#e63946;">RK</div>
+          <div class="review-avatar" style="background:#e91e8c;">PS</div>
+          <div class="review-avatar" style="background:#2da44e;">AP</div>
+          <div class="review-avatar" style="background:#ff9800;">SD</div>
+        </div>
+        <div class="proof-rating">
+          5.0 <span class="stars">★★★★★</span>
+          <span class="count">5000+ Happy Customers</span>
+        </div>
+        <div class="proof-verified">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Verified Reviews
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ CTA BANNER ════ -->
+    <section id="cta-banner">
+      <div class="cta-banner-inner reveal">
+        <h2>Ready to bring your<br><span class="italic-red">design ideas</span><br>to life?</h2>
+        <p>Chat directly with us on WhatsApp for fast response, competitive pricing, and premium quality guaranteed.</p>
+        <div class="cta-buttons">
+          <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" class="btn-cta-main">START YOUR ORDER NOW
+            &nbsp;→</a>
+          <a href="tel:{{ conf.PHONE_NUMBER | replace(' ', '') }}" class="btn-cta-call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012.03 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            CALL US
+          </a>
+        </div>
+        <div class="cta-perks">
+          <span>Free Design Assistance</span>
+          <span>No Minimum Order</span>
+          <span>48-Hour Delivery</span>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end #site-main -->
+
+  <!-- ════ FOOTER ════ -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <!-- About -->
+        <div class="footer-about">
+          <a href="#hero" class="footer-logo">PRINTORA<span>.</span></a>
+          <p>Premium custom T-shirt and jersey printing in Thane. Quality prints, fast delivery, and professional
+            service since 2015.</p>
+          <div class="footer-email-form">
+            <input type="email" placeholder="Enter your email" />
+            <button>→</button>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="/products">T-Shirt Printing</a></li>
+            <li><a href="/products">Jersey Printing</a></li>
+            <li><a href="/products">Sportswear</a></li>
+            <li><a href="/products">Bulk Orders</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h5>Reach Us</h5>
+          <div class="footer-contact-item">
+            <span class="icon">📞</span>
+            <a href="tel:{{ conf.PHONE_NUMBER | replace(' ', '') }}">{{ conf.PHONE_NUMBER }}</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">✉️</span>
+            <a href="mailto:{{ conf.EMAIL_ADDRESS }}">{{ conf.EMAIL_ADDRESS }}</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">📍</span>
+            <span>{{ conf.ADDRESS }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 {{ conf.BUSINESS_NAME }}. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="{{ conf.FACEBOOK_URL }}" target="_blank" aria-label="Facebook">f</a>
+          <a href="{{ conf.INSTAGRAM_URL }}" target="_blank" aria-label="Instagram">in</a>
+          <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}" target="_blank" aria-label="WhatsApp">w</a>
+          <a href="{{ conf.TWITTER_URL }}" target="_blank" aria-label="Twitter">x</a>
+        </div>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Floating WhatsApp ── -->
+  <a href="https://wa.me/{{ conf.WHATSAPP_NUMBER }}?text=Hi%2C%20I%20want%20a%20custom%20printing%20quote"
+    target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg fill="#fff" viewBox="0 0 24 24" width="28" height="28">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+
+  <!-- Scripts -->
+  <script src="/js/loader.js"></script>
+  <script src="/js/main.js"></script>
+
+</body>
+
+</html>

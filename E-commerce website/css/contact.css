@@ -1,0 +1,251 @@
+/* ============================================================
+   PRINTORA — Contact Page CSS
+   ============================================================ */
+
+/* ── HERO ── */
+.contact-hero {
+  position: relative;
+  padding: 160px 5% 90px;
+  text-align: center;
+  overflow: hidden;
+  background: var(--bg);
+  isolation: isolate;
+  border-bottom: 1px solid var(--border);
+}
+/* ── HERO ── */
+.contact-hero {
+  padding: 180px 5% 160px;
+  text-align: center;
+  background: #0a0a0a; /* Deep dark black */
+  position: relative; overflow: hidden; isolation: isolate;
+}
+.contact-hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(230,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230,0,0,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: bg-pan 30s linear infinite;
+  pointer-events: none; z-index: 0;
+}
+@keyframes bg-pan { to { background-position: 50px 50px; } }
+
+.contact-hero-glow {
+  position: absolute; top: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse at top, rgba(230,0,0,0.18) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,100% { opacity: 0.6; }
+  50%      { opacity: 1;  }
+}
+.contact-hero-inner { position: relative; z-index: 2; max-width: 650px; margin: 0 auto; animation: fadeUpIn 0.8s ease-out; }
+
+@keyframes fadeUpIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.contact-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(230,0,0,0.1); border: 1px solid rgba(230,0,0,0.25);
+  border-radius: 100px; padding: 7px 18px;
+  font-size: 0.72rem; font-weight: 700;
+  color: #ff8080; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.contact-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: 3px; line-height: 0.95;
+  color: #ffffff; margin-bottom: 18px;
+}
+.contact-hero h1 .red {
+  color: var(--red);
+  text-shadow: 0 0 40px rgba(230,0,0,0.5);
+}
+.contact-hero p {
+  color: #bbb; font-size: 1.05rem; line-height: 1.6;
+}
+
+/* ── QUICK CONTACT CARDS (Overlapping) ── */
+.quick-contact-wrap {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+  padding: 0 5%;
+  margin-top: -100px; /* Perfect overlap */
+  position: relative; z-index: 10;
+}
+.qc-card {
+  background: #ffffff;
+  border-radius: 20px; padding: 40px 32px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.qc-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+.qc-icon {
+  width: 54px; height: 54px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 8px;
+}
+.qc-card h3 {
+  font-size: 1.15rem; font-weight: 800; color: #111;
+  letter-spacing: 0.5px;
+}
+.qc-card p {
+  font-size: 0.88rem; color: #666; line-height: 1.6; flex: 1;
+}
+.qc-card a {
+  font-size: 0.9rem; font-weight: 700; text-decoration: none;
+  display: inline-block; margin-top: 8px; transition: opacity 0.3s;
+}
+.qc-card a:hover { opacity: 0.7; }
+
+/* ── MAIN LAYOUT ── */
+.contact-main {
+  background: #ffffff; /* Pure white below cards matching screenshot */
+  padding: 0 5% 100px;
+}
+/* ── STORE VISIT LAYOUT ── */
+.store-visit-section {
+  max-width: 1080px; margin: 0 auto;
+  margin-top: 60px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  align-items: center;
+}
+.store-label {
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 2px;
+  color: var(--red); text-transform: uppercase; margin-bottom: 12px;
+}
+.store-info h2 {
+  font-family: var(--font-display);
+  font-size: 2.8rem; letter-spacing: 0.5px;
+  color: #111; margin-bottom: 14px; line-height: 1.1;
+}
+.store-desc {
+  font-size: 1rem; color: #666; line-height: 1.6;
+  margin-bottom: 30px; padding-right: 20px;
+}
+
+.info-block {
+  display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start;
+}
+.info-block .info-icon {
+  background: #ffeced; color: #e60000;
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.info-text h4 { font-size: 0.95rem; font-weight: 800; color: #111; margin-bottom: 6px; }
+.info-text p { font-size: 0.88rem; color: #555; line-height: 1.6; }
+
+.hours-list {
+  list-style: none; padding: 0; margin: 0; width: 100%; max-width: 300px;
+}
+.hours-list li {
+  display: flex; justify-content: space-between;
+  font-size: 0.82rem; color: #444; margin-bottom: 6px; font-weight: 500;
+}
+
+.directions-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--red); color: #fff;
+  padding: 14px 28px; border-radius: 10px;
+  font-weight: 700; font-size: 0.95rem; text-decoration: none;
+  margin-top: 20px; transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(230,0,0,0.25);
+}
+.directions-btn:hover {
+  transform: translateY(-2px); box-shadow: 0 8px 25px rgba(230,0,0,0.4);
+}
+
+/* ── STORE MAP ── */
+.store-map-wrapper { position: relative; }
+.store-map-card {
+  background: #fff; padding: 12px; border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 0 80px rgba(230,0,0,0.15); /* Red soft glow */
+  position: relative; overflow: hidden;
+}
+.store-map-card iframe {
+  width: 100%; height: 450px; border: none; border-radius: 16px;
+  display: block; background: #e9e9ec;
+}
+.map-overlay-btn {
+  position: absolute; top: 24px; left: 24px; z-index: 2;
+  background: #fff; color: #3b82f6; font-weight: 700; font-size: 0.82rem;
+  padding: 8px 16px; border-radius: 8px; text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+.map-overlay-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+/* ── STORE SOCIALS ── */
+.store-socials {
+  margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(0,0,0,0.06);
+}
+.s-row {
+  display: flex; gap: 28px; align-items: center; justify-content: flex-start;
+  flex-wrap: wrap; margin-top: 10px;
+}
+.s-btn {
+  display: flex; align-items: center; gap: 8px;
+  text-decoration: none; color: #444; font-weight: 600; font-size: 0.95rem;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.s-btn:hover { opacity: 0.7; transform: translateY(-2px); }
+.s-btn.ig svg { color: #e1306c; }
+.s-btn.fb svg { color: #1877f2; }
+.s-btn.tw svg { color: #1da1f2; }
+.s-btn.yt svg { color: #ff0000; }
+.s-btn.yt polygon { fill: #ffffff; }
+
+/* ── SUCCESS MODAL ── */
+.contact-success {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 5%;
+}
+.success-box {
+  background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
+  padding: 40px; border-radius: 20px; text-align: center; max-width: 400px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  animation: modal-pop 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+@keyframes modal-pop {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.success-icon {
+  font-size: 3rem; margin-bottom: 16px;
+}
+.success-box h2 {
+  font-family: var(--font-display); font-size: 2.2rem; color: var(--white);
+  letter-spacing: 1px; margin-bottom: 8px;
+}
+.success-box p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 24px; }
+.success-close {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white); padding: 12px 28px; border-radius: 10px;
+  font-family: var(--font-body); font-weight: 700; cursor: pointer;
+  transition: all 0.2s;
+}
+.success-close:hover { background: rgba(255,255,255,0.1); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .store-visit-section { grid-template-columns: 1fr; gap: 40px; }
+  .store-map-card iframe { height: 350px; }
+}
+@media (max-width: 860px) {
+  .contact-hero { padding: 130px 5% 60px; }
+  .contact-hero h1 { font-size: 3.5rem; }
+  .quick-contact-wrap { grid-template-columns: 1fr; gap: 14px; margin-top: -30px; }
+}

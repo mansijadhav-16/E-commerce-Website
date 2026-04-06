@@ -1,0 +1,319 @@
+/* ============================================
+   PRINTORA — Global Base Styles
+   ============================================ */
+
+/* Google Fonts import */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&family=Syncopate:wght@700&display=swap');
+
+/* === Reset === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:           #050505;
+  --surface:      #111111;
+  --border:       rgba(255,255,255,0.06);
+  --red:          #E60000;
+  --red-hot:      #FF4400;
+  --orange:       #FF6B00;
+  --white:        #FFFFFF;
+  --muted:        #888888;
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-body:    'Outfit', sans-serif;
+  --font-accent:  'Syncopate', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* Main site content hidden until loader exits */
+#site-main {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#site-main.revealed {
+  opacity: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ── FLOATING WHATSAPP ─────────────────────── */
+.wa-float {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 900;
+  width: 58px; height: 58px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(37,211,102,0.45);
+  text-decoration: none;
+  animation: waPulse 2.5s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.wa-float:hover {
+  animation: none;
+  transform: scale(1.12) rotate(-8deg);
+}
+@keyframes waPulse {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+/* ── FOOTER ────────────────────────────────── */
+#footer {
+  background: #0f1318;
+  padding: 80px 5% 0;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 4rem;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-logo {
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: white;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  display: block;
+  text-decoration: none;
+}
+.footer-logo span { color: var(--red); }
+.footer-about p {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.75;
+  max-width: 280px;
+  margin-bottom: 1.5rem;
+}
+.footer-email-form {
+  display: flex;
+  gap: 0;
+}
+.footer-email-form input {
+  flex: 1;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-right: none;
+  color: white;
+  padding: 0.7rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  outline: none;
+  border-radius: 6px 0 0 6px;
+}
+.footer-email-form input::placeholder { color: rgba(255,255,255,0.3); }
+.footer-email-form button {
+  background: var(--red);
+  border: none;
+  color: white;
+  width: 44px;
+  cursor: pointer;
+  border-radius: 0 6px 6px 0;
+  font-size: 1.1rem;
+  transition: background 0.2s;
+}
+.footer-email-form button:hover { background: #c40000; }
+.footer-col h5 {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.footer-col ul li { margin-bottom: 0.7rem; }
+.footer-col ul li a {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--red); }
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.45);
+}
+.footer-contact-item .icon {
+  color: var(--red);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.footer-contact-item a {
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-contact-item a:hover { color: var(--red); }
+.footer-bottom {
+  padding: 1.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.25);
+}
+.footer-social {
+  display: flex;
+  gap: 0.8rem;
+}
+.footer-social a {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.footer-social a:hover { background: var(--red); color: white; }
+.footer-legal {
+  display: flex;
+  gap: 1.5rem;
+}
+.footer-legal a {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.25);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+/* ── QUOTE MODAL ── */
+.quote-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+.quote-modal-overlay.active { opacity: 1; visibility: visible; }
+.quote-modal-content {
+  background: #111;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  padding: 2.5rem;
+  position: relative;
+  transform: translateY(30px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.quote-modal-overlay.active .quote-modal-content { transform: translateY(0) scale(1); }
+.quote-modal-close {
+  position: absolute;
+  top: 15px; right: 20px;
+  background: none; border: none;
+  color: #888;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.quote-modal-close:hover { color: var(--white); }
+.quote-modal-content h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
+.quote-modal-content p { color: #aaa; font-size: 0.95rem; margin-bottom: 2rem; }
+.quote-form .form-group { margin-bottom: 1.2rem; }
+.quote-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #ddd;
+}
+.quote-form input, .quote-form select {
+  width: 100%;
+  padding: 12px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease;
+}
+.quote-form input:focus, .quote-form select:focus { outline: none; border-color: var(--red); }
+.btn-submit {
+  width: 100%;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 14px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+.btn-submit:hover { background: #c20000; }
+.form-message { margin-top: 15px; font-size: 0.9rem; text-align: center; margin-bottom: 0; }
+.form-message.success { color: #2da44e; }
+.form-message.error { color: #e63946; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
